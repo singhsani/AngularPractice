@@ -1,0 +1,82 @@
+<h2>{{title}}</h2>
+
+<div>
+    <form #newEmployeeForm="ngForm" (ngSubmit)="addEmployee(newEmployeeForm)">
+        <div>
+            <label>Name</label>
+            <input type="text" name="name" placeholder="input name" #name="ngModel" [(ngModel)]="newEmployee.name" required/>
+            @if (name.invalid && name.touched) {
+              <small style="color: red;">Name is required</small>
+            }
+        </div>
+        <br>
+        <div>
+            <label>address</label>
+            <input type="text" name="address" placeholder="input address" #address="ngModel" [(ngModel)]="newEmployee.address" required>
+            @if(address.invalid && address.touched){
+                <small style="color:red;">address is required</small>
+            }
+        </div>
+        <br>
+        <div>
+            <label>department</label>
+            <input type="text" name="department" placeholder="input department" #department="ngModel" [(ngModel)]="newEmployee.department" required/>
+            @if(department.invalid && department.touched){
+                <small style="color:red;">department is required</small>
+            }
+        </div>
+        <br>
+        <div>
+            <label>Salary</label>
+            <input type="text" name="salary" placeholder="input salary" #salary="ngModel" [(ngModel)]="newEmployee.salary" required/>
+            @if(salary.invalid && salary.touched){
+                <small style="color:red;">salary is required</small>
+            }
+        </div> 
+        <br>  
+            
+         <button type="submit" [disabled]="newEmployeeForm.invalid">
+            Add Employee
+        </button>
+    </form>
+</div>
+<hr>
+<input type="text" placeholder="search data" [(ngModel)]="searchText"/>
+<button (click)="toggleTable()">{{isTableActive ? 'Hide Table':'Show Table'}}</button>
+<br><br>
+@if(isTableActive){
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>Employee ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Salary</th>
+      <th>Delete </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (empl of getfilterEmployee(); track empl.id) {
+      <tr>
+        <td>{{ empl.id }}</td>
+        <td>{{ empl.name }}</td>
+        <td>{{ empl.department }}</td>
+        <td>{{ empl.salary }}</td>
+        <td>
+            <button (click)="deleteEmployee(empl.id)">
+              Delete
+            </button>
+          </td>
+      </tr>
+    }@empty{
+        <tr>
+            <td span="5">Data Not Found !</td>
+        </tr>
+    }
+  </tbody>
+</table>
+}@else{
+     <p>Table is hidden</p>
+}
+
